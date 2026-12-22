@@ -1,6 +1,6 @@
 [project]
 name = "LM"
-version = "0.0.35"
+version = "0.0.36"
 authors = [{ name = "OnlyLeafeon" }]
 description = "An archipelago.gg implementaion for Borderlands 3/ Wonderlands"
 

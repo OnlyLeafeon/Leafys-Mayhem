@@ -40,8 +40,9 @@ def nearest_parent(world: "Borderlands3World", parent: Optional[str],
 # Covenant Pass is always open. Every other map connects from its story parent,
 # so a key cannot open a map you cannot reach yet: the seed follows the story
 # order instead of asking for a late map on the first sphere.
-# Each DLC is its own branch under the DLC hub, so no base-game map depends on a
-# DLC map and the two stay apart in the region tree.
+# Each DLC is its own branch under the DLC hub and has its own check toggle, so
+# no base-game map depends on a DLC map and no DLC depends on another DLC. The
+# enabled DLC branches stay apart in the region tree.
 def create_regions(world: "Borderlands3World"):
     menu = create_region(world, MENU)
     active = areas_with_checks(world)

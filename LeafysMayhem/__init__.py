@@ -35,6 +35,7 @@ from .area_locks import (
     reset_for_connection,
 )
 from .chests import ap_chest_component, ap_chest_probe
+from .dlc_settings import ap_dlc, apply_dlc_slot_data, reset_dlc_settings
 from .vending import _on_vending_bought, ap_vend_probe, ap_vend_shop
 from .challenges import ap_challenge_cache, ap_challenge_diff, ap_challenge_snapshot, ap_dice_check, ap_dice_state
 from .hooks import _on_actor_tick, _on_health_depleted, ap_dump_dice, ap_dump_missions, ap_dump_pois
@@ -330,11 +331,13 @@ def _handle_packet(packet: dict, slot_name: str, password: str | None) -> None:
             apply_slot_data(slot_data)
             apply_gun_slot_data(slot_data)
             apply_goal_slot_data(slot_data)
+            apply_dlc_slot_data(slot_data)
         else:
             _log("<- Connected without slot_data - area and gun locks are off")
             apply_slot_data(None)
             apply_gun_slot_data(None)
             apply_goal_slot_data(None)
+            apply_dlc_slot_data(None)
         set_checked_locations(packet.get("checked_locations") or [])
         # Item ids alone do not carry names. Ask for the game's data package so
         # gun unlocks also work with seeds made before gun_items was added.
@@ -480,6 +483,7 @@ def ap_connect(args: argparse.Namespace) -> None:
     reset_for_connection()
     reset_gun_locks()
     reset_goal_tracking()
+    reset_dlc_settings()
     _load_locations()  # pick up the right file if the Game setting changed
     _state.thread = threading.Thread(
         target=_run_connection,

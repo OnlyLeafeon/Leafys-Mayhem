@@ -5,9 +5,10 @@ from BaseClasses import Item, Tutorial
 from Options import OptionError
 from worlds.AutoWorld import World, WebWorld
 
-from .locations import (AREA_DLC, COVENANT_PASS, DEFAULT_GOAL, UNLOCKED_AREAS,
-                        area_item_name, areas_with_checks, get_game_name_to_id,
-                        get_location_names, is_valid_location, location_table)
+from .locations import (AREA_DLC, COVENANT_PASS, DEFAULT_GOAL, DLC_GROUPS,
+                        UNLOCKED_AREAS, area_item_name, areas_with_checks,
+                        dlc_group_enabled, get_game_name_to_id, get_location_names,
+                        is_valid_location, location_table)
 from .items import (area_items, combo_items, create_item, create_itempool,
                     item_table, rarity_items, starting_items, weapon_items)
 from .options import Borderlands3Options, MissionChecks, option_groups
@@ -84,12 +85,20 @@ class Borderlands3World(World):
         set_rules(self)
 
     def fill_slot_data(self) -> Dict[str, object]:
+        # DLC group -> checks on/off (master switch applied), for the mod
+        dlc_state = {group: dlc_group_enabled(self, group) for group in DLC_GROUPS}
         data: Dict[str, object] = {
             "options": {
                 "goal": self.goal_locations,
                 "kill_checks": self.options.kill_checks.value,
                 "mission_checks": self.options.mission_checks.value,
                 "dlc_checks": self.options.dlc_checks.value,
+                "handsome_jackpot_checks": int(dlc_state["Handsome Jackpot"]),
+                "guns_love_and_tentacles_checks": int(dlc_state["Guns, Love, and Tentacles"]),
+                "bounty_of_blood_checks": int(dlc_state["Bounty of Blood"]),
+                "psycho_krieg_checks": int(dlc_state["Psycho Krieg"]),
+                "designers_cut_checks": int(dlc_state["Designer's Cut"]),
+                "directors_cut_checks": int(dlc_state["Director's Cut"]),
                 "gun_locks": self.options.gun_locks.value,
                 "area_locks": self.options.area_locks.value,
             },
@@ -99,6 +108,8 @@ class Borderlands3World(World):
             "location_ids": get_game_name_to_id(),
             # map -> DLC group, so the mod can show the DLC groups in ap_areas
             "area_groups": dict(AREA_DLC),
+            # DLC group -> check toggle on/off (master switch applied), for the mod
+            "dlc_options": dlc_state,
             "area_locks": bool(self.options.area_locks.value),
             "gun_locks": int(self.options.gun_locks.value),
             "gun_items": self._gun_item_info(),

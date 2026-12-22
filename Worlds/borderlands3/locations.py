@@ -27,6 +27,7 @@ AREAS: List[str] = [
     "Covenant Pass",
     "The Droughts",
     "Ascension Bluff",
+    "Sanctuary III",
     "Meridian Outskirts",
     "Meridian Metroplex",
     "Lectra City",
@@ -234,9 +235,6 @@ _KILL_GROUPS: Dict[str, List[str]] = {
         "Event: Joey Ultraviolet",
     ],
 }
-
-# Missions grouped by the map they are mostly played on. A mission that spans
-# two maps is filed under the map of its last objective (the boss or the vault).
 _MISSION_GROUPS: Dict[str, List[str]] = {
     "Covenant Pass": ["Children of the Vault"],
     "The Droughts": [
