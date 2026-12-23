@@ -324,7 +324,6 @@ def _handle_packet(packet: dict, slot_name: str, password: str | None) -> None:
             f"<- Connected as slot {packet.get('slot')} (team {packet.get('team')}), "
             f"{len(packet.get('missing_locations', []))} locations known"
         )
-        _chat_module.set_own_slot(packet.get("slot"), packet.get("team"))
         slot_data = packet.get("slot_data")
         reset_goal_tracking()
         if isinstance(slot_data, dict):
@@ -387,7 +386,6 @@ def _handle_packet(packet: dict, slot_name: str, password: str | None) -> None:
     elif cmd == "PrintJSON":
         text = "".join(part.get("text", "") for part in packet.get("data", []))
         _log(f"<- PrintJSON: {text}")
-        _chat_module.handle_print_json(packet, text)
 
     elif cmd == "Print":
         _log(f"<- Print: {packet.get('text')}")
@@ -479,7 +477,6 @@ def ap_connect(args: argparse.Namespace) -> None:
     _state.stop_requested = False
     _state.game_name = _detect_game_name()
     _log(f"<game> connecting as {_state.game_name!r}")
-    _chat_module.reset_chat_state()
     reset_for_connection()
     reset_gun_locks()
     reset_goal_tracking()
